@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>HomeBase | Your business. Your data. Your AI. | Amplified IQ</title>
+  <meta name="description" content="AmpIQ HomeBase gives your business the foundation to build, deploy, manage and scale AI across your entire organization, without losing control of your data, your costs or your future." />
+  <meta name="theme-color" content="#070a14" />
+  <style>
+    :root {
+      --black: #08080a;
+      --white: #f2f0eb;
+      --cyan: #00f5d4;
+      --electric: #7b2fff;
+      --gold: #ffd60a;
+      --mid: #1a1a24;
+      --bg: #070a14;
+      --panel: rgba(255,255,255,.06);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --faint: rgba(255,255,255,.50);
+      --line: rgba(255,255,255,.12);
+      --shadow: 0 24px 70px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1160px;
+      --a: #7c3aed;
+      --b: #22d3ee;
+      --c: #34d399;
+      --d: #f59e0b;
+      --hb-cyan: #00f5d4;
+      --hb-violet: #7b2fff;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(1000px 500px at 20% 0%, rgba(0,245,212,.15), transparent 60%),
+        radial-gradient(900px 500px at 85% 15%, rgba(123,47,255,.12), transparent 55%),
+        radial-gradient(800px 400px at 50% 100%, rgba(124,58,237,.10), transparent 50%),
+        linear-gradient(180deg, #050713 0%, #070a14 45%, #050713 100%);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 10px; padding: 11px 18px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color: var(--text); font-weight: 650; font-size: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.32);
+      transition: transform .15s ease, background .2s ease, border-color .2s ease;
+      cursor: pointer; font-family: inherit;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.09);
+      border-color: rgba(255,255,255,.22);
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(34,211,238,.85));
+      border-color: rgba(255,255,255,.18);
+    }
+    .btn.primary:hover {
+      background: linear-gradient(135deg, rgba(124,58,237,1), rgba(34,211,238,.95));
+    }
+
+    .hero {
+      padding: 48px 0 56px;
+      position: relative;
+    }
+    h1 {
+      margin: 18px 0 0;
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.06;
+      letter-spacing: -1px;
+      max-width: 18ch;
+    }
+    .lead {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: clamp(17px, 2.1vw, 20px);
+      line-height: 1.55;
+      max-width: 62ch;
+    }
+    .hero-actions { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-note {
+      margin-top: 16px; color: var(--muted); font-size: 17px;
+      line-height: 1.65; max-width: 62ch;
+    }
+    .hero-pillars {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-pillars span {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,245,212,.35);
+      background: rgba(0,245,212,.08);
+      color: var(--hb-cyan);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .hero-close {
+      margin: 18px 0 0;
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 700;
+      letter-spacing: -.3px;
+      line-height: 1.35;
+      max-width: 62ch;
+    }
+
+    section { padding: 40px 0; }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(26px, 3.2vw, 38px);
+      letter-spacing: -.5px;
+      line-height: 1.15;
+    }
+    .section-head p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.65;
+      max-width: 68ch;
+    }
+
+    .grid-3 {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .grid-2 {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .card {
+      padding: 22px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      transition: transform .15s ease, border-color .2s ease, background .2s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      letter-spacing: -.2px;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .card-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      color: var(--hb-cyan);
+      margin-bottom: 10px;
+    }
+    .accent-1 { box-shadow: 0 0 0 1px rgba(0,245,212,.25) inset; }
+    .accent-2 { box-shadow: 0 0 0 1px rgba(123,47,255,.22) inset; }
+    .accent-3 { box-shadow: 0 0 0 1px rgba(34,211,238,.18) inset; }
+    .accent-4 { box-shadow: 0 0 0 1px rgba(245,158,11,.22) inset; }
+    .accent-5 { box-shadow: 0 0 0 1px rgba(52,211,153,.22) inset; }
+
+    .panel {
+      padding: 24px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+    }
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      letter-spacing: -.3px;
+    }
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .panel .eq {
+      display: block;
+      margin-top: 8px;
+      color: var(--hb-cyan);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .product-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,245,212,.35);
+      background: rgba(0,245,212,.08);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--hb-cyan);
+      margin-bottom: 20px;
+    }
+    .product-wordmark {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(48px, 7vw, 72px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--hb-cyan) 0%, var(--hb-violet) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0 0 8px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--hb-cyan);
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+
+    .list-block {
+      margin-top: 22px;
+      display: grid;
+      gap: 10px;
+      max-width: 640px;
+    }
+    .list-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.88);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .list-item::before {
+      content: '';
+      flex-shrink: 0;
+      width: 6px; height: 6px; margin-top: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--hb-cyan), var(--hb-violet));
+    }
+
+    .steps {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+    }
+    .step {
+      padding: 18px 12px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      text-align: center;
+    }
+    .step-n {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--hb-cyan);
+      margin-bottom: 8px;
+    }
+    .step strong {
+      display: block;
+      font-size: 16px;
+      letter-spacing: -.2px;
+    }
+
+    .metrics {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .metric {
+      padding: 20px 16px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(280px 120px at 20% 0%, rgba(0,245,212,.12), transparent 70%),
+        rgba(255,255,255,.05);
+    }
+    .metric b {
+      display: block;
+      font-size: clamp(22px, 2.4vw, 30px);
+      letter-spacing: -.6px;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--hb-cyan), var(--hb-violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .metric span {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .who-row {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .who-pill {
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      font-weight: 650;
+      font-size: 14px;
+    }
+
+    .cta-box {
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(900px 320px at 20% 20%, rgba(124,58,237,.28), transparent 60%),
+        radial-gradient(900px 320px at 85% 35%, rgba(34,211,238,.18), transparent 55%),
+        rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .cta-inner { padding: 28px 24px; }
+    .cta-inner h2 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: -.4px;
+      line-height: 1.15;
+    }
+    .cta-inner > p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+      max-width: 65ch;
+    }
+    .cta-actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0 32px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .foot a:hover { color: var(--text); }
+
+    @media (max-width: 980px) {
+      .steps { grid-template-columns: repeat(3, 1fr); }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .metrics { grid-template-columns: 1fr; }
+      .btn { width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3fb06db3fe6840cc8b2979589ea432d3"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header id="top" class="hero">
+    <div class="wrap">
+      <div class="product-badge">Amplified IQ / HomeBase</div>
+      <h1>Your business.<br>Your data.<br>Your AI.</h1>
+      <p class="lead">
+        AI is easy to experiment with. Making it a secure, reliable and profitable part of your business is something entirely different.
+      </p>
+      <p class="hero-note">
+        AmpIQ HomeBase gives your business the foundation to build, deploy, manage and scale AI across your entire organization, without losing control of your data, your costs or your future.
+      </p>
+      <div class="hero-pillars" aria-label="Secure, scalable, sustainable">
+        <span>Secure</span>
+        <span>Scalable</span>
+        <span>Sustainable</span>
+      </div>
+      <p class="hero-close">Move from AI curiosity to AI capability.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="mailto:hello@amplifiediq.ai?subject=HomeBase">Talk to us</a>
+        <a class="btn" href="index.html#products">See the products</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="promises">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The product</p>
+        <h2>Six fundamental promises</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card accent-1">
+          <h3>Secure AI</h3>
+          <p>Protect your company, your customers and your data.</p>
+        </article>
+        <article class="card accent-2">
+          <h3>Controlled AI</h3>
+          <p>Decide what AI can access, what it can do and when it needs approval.</p>
+        </article>
+        <article class="card accent-3">
+          <h3>Reliable AI</h3>
+          <p>Know that your AI agents are doing their jobs correctly.</p>
+        </article>
+        <article class="card accent-4">
+          <h3>Affordable AI</h3>
+          <p>Control your costs and stop paying for AI when conventional software can do the work.</p>
+        </article>
+        <article class="card accent-5">
+          <h3>Scalable AI</h3>
+          <p>Make individual AI successes repeatable across the entire organization.</p>
+        </article>
+        <article class="card accent-2">
+          <h3>AI You Own</h3>
+          <p>Own your knowledge, your agents, your applications and your AI future without being dependent on a single AI provider.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The problem — token-rent AI sprawl</p>
+        <h2>Building got fast. Running AI got expensive, risky, and messy.</h2>
+        <p>
+          Vibe-coding made building fast. Running AI made it expensive, risky and messy — no budgets, customer data in prompts, no audit trail, and lock-in to one model vendor.
+        </p>
+      </div>
+      <div class="list-block">
+        <div class="list-item">No budgets on AI spend</div>
+        <div class="list-item">Customer data in prompts</div>
+        <div class="list-item">No audit trail</div>
+        <div class="list-item">Lock-in to one model vendor</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What it is</p>
+        <h2>Where your AI agents live and work</h2>
+        <p>
+          Amp IQ HomeBase is where your AI agents live and work. Inside it, the AIQ Harness is the governed runtime that wraps every agent in policy, observability and guardrails.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What HomeBase gives you</p>
+        <h2>The 5 core features</h2>
+      </div>
+
+      <div class="grid-3">
+        <article class="card accent-1">
+          <span class="card-num">01</span>
+          <h3>Guardrails on data used with AI</h3>
+          <p>Automatic PII detection and redaction, field-level permissions, retention and residency rules, vaulted secrets, and allow-listed tools, APIs and domains.</p>
+        </article>
+        <article class="card accent-2">
+          <span class="card-num">02</span>
+          <h3>Auditing of every AI interaction</h3>
+          <p>A full audit trail for every run, human-in-the-loop approvals for high-risk actions, a one-click rollback and kill switch, and exportable logs.</p>
+        </article>
+        <article class="card accent-3">
+          <span class="card-num">03</span>
+          <h3>Model switching — no lock-in</h3>
+          <p>Build once, run on any model. Smart routing sends each job to the right model, and you can swap providers without rewriting your agents.</p>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="card accent-4">
+          <span class="card-num">04</span>
+          <h3>Pay electricity, not tokens</h3>
+          <p>Proven agents convert from token-burning prompts into efficient programs in your cloud. Work Monitoring tracks health, uptime, success rate and cost-per-outcome on one dashboard.</p>
+        </article>
+        <article class="card accent-5">
+          <span class="card-num">05</span>
+          <h3>Runs in your cloud</h3>
+          <p>AWS, Azure or Google. Your data stays in your boundary, with your existing tools.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Connect, build, govern, prove, convert, monitor</h2>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step-n">1</span><strong>Connect</strong></li>
+        <li class="step"><span class="step-n">2</span><strong>Build</strong></li>
+        <li class="step"><span class="step-n">3</span><strong>Govern</strong></li>
+        <li class="step"><span class="step-n">4</span><strong>Prove</strong></li>
+        <li class="step"><span class="step-n">5</span><strong>Convert</strong></li>
+        <li class="step"><span class="step-n">6</span><strong>Monitor</strong></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="difference">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The real difference</p>
+        <h2>Automation vs. innovation — HomeBase powers both</h2>
+      </div>
+      <div class="grid-2">
+        <article class="panel">
+          <h3>Automation</h3>
+          <span class="eq">Spending less</span>
+          <p style="margin-top: 12px;">Cut token costs, manual busywork, errors and rework.</p>
+        </article>
+        <article class="panel">
+          <h3>Innovation</h3>
+          <span class="eq">Selling more</span>
+          <p style="margin-top: 12px;">Free up capacity to sell, serve and build new offers.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="success">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Build fast. Run cheap. Prove the work.</p>
+        <h2>How success is measured</h2>
+      </div>
+      <div class="metrics">
+        <article class="metric">
+          <b>&lt; 15 min</b>
+          <span>Time to a safe deploy</span>
+        </article>
+        <article class="metric">
+          <b>≈ 0</b>
+          <span>Token spend after conversion</span>
+        </article>
+        <article class="metric">
+          <b>100%</b>
+          <span>Of agents with owner, policy &amp; audit</span>
+        </article>
+        <article class="metric">
+          <b>&lt; 60 sec</b>
+          <span>To roll back any agent</span>
+        </article>
+        <article class="metric">
+          <b>Proven</b>
+          <span>Agent reliability, run after run</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="who">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Who it's for</p>
+        <h2>Built for the people running the work</h2>
+      </div>
+      <div class="who-row">
+        <span class="who-pill">Owner/Operators</span>
+        <span class="who-pill">Operations Managers</span>
+        <span class="who-pill">Agencies</span>
+        <span class="who-pill">Fractional Operators</span>
+        <span class="who-pill">MSPs</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding: 48px 0 64px;">
+    <div class="wrap">
+      <div class="cta-box">
+        <div class="cta-inner">
+          <h2>Build fast. Run cheap. Prove the work.</h2>
+          <p>
+            HomeBase is where your agents live — governed, auditable, and running in your cloud instead of on someone else's token meter.
+          </p>
+          <div class="cta-actions">
+            <a class="btn primary" href="mailto:hello@amplifiediq.ai?subject=HomeBase">Talk to us</a>
+            <a class="btn" href="index.html">Learn about Amplified IQ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="width: 22px; height: 22px; border-radius: 10px; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.18), transparent 40%), linear-gradient(135deg, rgba(0,245,212,.95), rgba(123,47,255,.85)); box-shadow: 0 8px 20px rgba(0,245,212,.2); border: 1px solid rgba(255,255,255,.14);" aria-hidden="true"></span>
+          <span>© <span id="y"></span> AmplifiedIQ.ai</span>
+        </div>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <a href="index.html">Home</a>
+          <a href="agmodel.html">AgModel</a>
+          <a href="shopops.html">ShopOps</a>
+          <a href="operating-system.html">AmpIQ OS</a>
+          <a href="sales-planning.html">SalesPlanIQ</a>
+          <a href="homebase.html">HomeBase</a>
+          <a href="time-back.html">Time back</a>
+          <a href="mailto:hello@amplifiediq.ai">hello@amplifiediq.ai</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+
+      if (/^mailto:/i.test(href)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.location.href = href;
+        return;
+      }
+
+      if (href.charAt(0) !== '#' || href === '#') return;
+      var el = document.getElementById(href.slice(1));
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.pushState(null, '', href);
+    }, true);
+  </script>
+</body>
+</html>
